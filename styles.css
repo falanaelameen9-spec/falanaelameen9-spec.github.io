@@ -1,30 +1,44 @@
 :root,
 html[data-theme="dark"] {
-  --bg: #080808;
-  --surface: #0f0f0f;
-  --card: #121212;
-  --ink: #f5f5f3;
-  --muted: #8a8a86;
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --btn-bg: #f5f5f3;
-  --btn-ink: #080808;
-  --watermark: rgba(255, 255, 255, 0.055);
-  --glow: rgba(255, 255, 255, 0.06);
+  --bg: #070709;
+  --surface: rgba(255, 255, 255, 0.045);
+  --card: rgba(255, 255, 255, 0.06);
+  --glass: rgba(24, 24, 28, 0.56);
+  --glass-strong: rgba(30, 30, 36, 0.68);
+  --ink: #f5f5f7;
+  --muted: #98989f;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --btn-bg: rgba(245, 245, 247, 0.94);
+  --btn-ink: #070709;
+  --watermark: rgba(255, 255, 255, 0.05);
+  --glow: rgba(120, 160, 255, 0.12);
+  --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.48), 0 2px 10px rgba(0, 0, 0, 0.3);
+  --mesh-1: rgba(59, 130, 246, 0.14);
+  --mesh-2: rgba(147, 51, 234, 0.11);
+  --mesh-3: rgba(16, 185, 129, 0.09);
 }
 
 html[data-theme="light"] {
-  --bg: #ffffff;
-  --surface: #f4f4f2;
-  --card: #f8f8f6;
-  --ink: #111110;
-  --muted: #686862;
-  --border: rgba(17, 17, 16, 0.1);
-  --border-strong: rgba(17, 17, 16, 0.25);
-  --btn-bg: #111110;
-  --btn-ink: #ffffff;
-  --watermark: rgba(17, 17, 16, 0.045);
-  --glow: rgba(17, 17, 16, 0.05);
+  --bg: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.58);
+  --card: rgba(255, 255, 255, 0.72);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --border: rgba(29, 29, 31, 0.1);
+  --border-strong: rgba(29, 29, 31, 0.2);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(29, 29, 31, 0.04);
+  --btn-bg: #1d1d1f;
+  --btn-ink: #f5f5f7;
+  --watermark: rgba(29, 29, 31, 0.045);
+  --glow: rgba(59, 130, 246, 0.09);
+  --shadow-glass: 0 18px 46px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --mesh-1: rgba(59, 130, 246, 0.13);
+  --mesh-2: rgba(168, 85, 247, 0.09);
+  --mesh-3: rgba(16, 185, 129, 0.08);
 }
 
 * { box-sizing: border-box; }
@@ -32,13 +46,18 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60% 45% at 18% 8%, var(--mesh-1), transparent 70%),
+    radial-gradient(50% 40% at 85% 22%, var(--mesh-2), transparent 70%),
+    radial-gradient(55% 45% at 50% 78%, var(--mesh-3), transparent 70%);
+  background-attachment: fixed;
   color: var(--ink);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {
@@ -80,21 +99,28 @@ body {
   mix-blend-mode: normal;
 }
 
-/* Header & Progress Bar */
+/* Floating Apple Liquid Glass Header */
 .site-header {
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  width: min(1220px, 94%);
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--border);
+  box-shadow: var(--specular), var(--shadow-glass);
+  overflow: hidden;
 }
 
 .header-inner {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 0;
+  padding: 0.72rem 1.35rem;
   gap: 1rem;
 }
 
@@ -170,15 +196,18 @@ body {
   background: var(--ink);
 }
 
-/* Pills & Buttons */
+/* Pills & Buttons (Liquid Glass Material) */
 .eyebrow-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.32rem 0.78rem;
+  padding: 0.36rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--specular);
   font-family: "Fragment Mono", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
@@ -222,9 +251,12 @@ body {
 }
 
 .btn-ghost {
-  background: transparent;
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
   color: var(--ink);
   border: 1px solid var(--border);
+  box-shadow: var(--specular);
 }
 
 .btn-ghost:hover { border-color: var(--border-strong); }
@@ -313,10 +345,13 @@ body {
 .axis-h { width: 100%; height: 1px; top: 50%; left: 0; }
 .axis-v { height: 100%; width: 1px; left: 50%; top: 0; }
 
-/* Metrics Strip */
+/* Metrics Strip (Floating Glass Panel) */
 .metrics-band {
   border-bottom: 1px solid var(--border);
   background: var(--surface);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  box-shadow: var(--specular);
 }
 
 .metrics-grid {
@@ -445,24 +480,39 @@ body {
 
 .exhibit-link:hover { opacity: 0.7; }
 
-/* Saturated Full-Bleed Artwork Plinths */
+/* Saturated Full-Bleed Artwork Plinths (Apple Glass Sheen) */
 .plinth {
   aspect-ratio: 16 / 11;
-  border-radius: 20px;
-  padding: 2rem;
+  border-radius: 28px;
+  padding: 2.15rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -24px 48px rgba(0, 0, 0, 0.22),
+    0 24px 55px rgba(0, 0, 0, 0.26);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plinth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 65%);
+  pointer-events: none;
 }
 
 .plinth:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 30px 65px rgba(0, 0, 0, 0.28);
+  transform: translateY(-6px) scale(1.015);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.44),
+    inset 0 -24px 48px rgba(0, 0, 0, 0.18),
+    0 34px 72px rgba(0, 0, 0, 0.34);
 }
 
 .plinth-cobalt { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%); color: #f8fafc; }
@@ -531,10 +581,13 @@ body {
 
 .blueprint-card {
   position: relative;
-  border-radius: 20px;
+  border-radius: 28px;
   border: 1px solid var(--border);
-  background: var(--bg);
-  padding: 2rem;
+  background: var(--glass);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  box-shadow: var(--specular), var(--shadow-glass);
+  padding: 2.15rem;
   overflow: hidden;
 }
 
@@ -569,10 +622,13 @@ body {
 }
 
 .bp-node {
-  border: 1px solid var(--border-strong);
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  border-radius: 12px;
-  padding: 1.1rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--specular);
+  border-radius: 18px;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -610,10 +666,13 @@ body {
 
 .search-input {
   flex: 1 1 280px;
-  padding: 0.78rem 1rem;
-  border-radius: 12px;
+  padding: 0.78rem 1.05rem;
+  border-radius: 16px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--specular);
   color: var(--ink);
   font-family: "Fragment Mono", monospace;
   font-size: 0.8rem;
@@ -622,10 +681,13 @@ body {
 .control-pair { display: flex; gap: 0.6rem; }
 
 .select-input {
-  padding: 0.75rem 0.9rem;
-  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  border-radius: 16px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--specular);
   color: var(--ink);
   font-family: "Fragment Mono", monospace;
   font-size: 0.76rem;
