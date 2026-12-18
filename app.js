@@ -1,4 +1,4 @@
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 32;
 
 let allItems = [];
 let activeEntity = "ALL";
@@ -14,8 +14,13 @@ const showingCount = document.getElementById("showingCount");
 const archiveStats = document.getElementById("archiveStats");
 const heroCount = document.getElementById("heroCount");
 const themeToggle = document.getElementById("themeToggle");
+const roomIndicator = document.getElementById("roomIndicator");
+const progressBar = document.getElementById("progressBar");
 
-// Theme persistence
+const rooms = Array.from(document.querySelectorAll("section.room"));
+const railLinks = Array.from(document.querySelectorAll(".room-rail a"));
+
+// Gallery lighting toggle
 const savedTheme = localStorage.getItem("flow-theme");
 if (savedTheme === "dark" || savedTheme === "light") {
   document.documentElement.setAttribute("data-theme", savedTheme);
@@ -26,7 +31,42 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("flow-theme", next);
 });
 
-// Quick filter links from flagship cards
+// Room scroll-spy & progress bar
+function updateGalleryProgress() {
+  const scrollTop = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
+  progressBar.style.width = `${pct}%`;
+
+  let current = rooms[0];
+  for (const r of rooms) {
+    if (r.getBoundingClientRect().top <= window.innerHeight * 0.38) {
+      current = r;
+    }
+  }
+  if (current) {
+    roomIndicator.textContent = current.dataset.label || "";
+    railLinks.forEach((a) => {
+      a.classList.toggle("active", a.dataset.room === current.id);
+    });
+  }
+}
+window.addEventListener("scroll", updateGalleryProgress, { passive: true });
+updateGalleryProgress();
+
+// Keyboard walkthrough navigation (Left/Right arrow keys between rooms)
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const idx = rooms.findIndex((r) => r.getBoundingClientRect().top >= -120 && r.getBoundingClientRect().top <= window.innerHeight * 0.55);
+  const currentIdx = idx === -1 ? 0 : idx;
+  const nextIdx = e.key === "ArrowRight"
+    ? Math.min(rooms.length - 1, currentIdx + 1)
+    : Math.max(0, currentIdx - 1);
+  rooms[nextIdx].scrollIntoView({ behavior: "smooth" });
+});
+
+// Quick filter links from wall plaques
 document.querySelectorAll("[data-filter]").forEach((el) => {
   el.addEventListener("click", () => {
     searchInput.value = el.getAttribute("data-filter");
@@ -44,11 +84,11 @@ async function init() {
     const canvaCount = allItems.filter((i) => i.source === "Canva").length;
     const localCount = allItems.length - canvaCount;
     heroCount.textContent = allItems.length;
-    archiveStats.textContent = `${allItems.length} total assets · ${canvaCount} Canva · ${localCount} Local / Non-Canva`;
+    archiveStats.textContent = `${allItems.length} catalogued works · ${canvaCount} Canva · ${localCount} Local / Non-Canva`;
     renderPills();
     renderArchive();
   } catch (err) {
-    archiveStats.textContent = "Could not load portfolio data.";
+    archiveStats.textContent = "Catalogue unavailable.";
     console.error(err);
   }
 }
@@ -59,7 +99,6 @@ function renderPills() {
     counts[item.entity] = (counts[item.entity] || 0) + 1;
   }
   const entities = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-
   const buttons = [
     { key: "ALL", label: `All (${allItems.length})` },
     ...entities.map((e) => ({ key: e, label: `${e} (${counts[e]})` })),
@@ -86,7 +125,7 @@ function getFiltered() {
   const src = sourceFilter.value;
   const sort = sortSelect.value;
 
-  let filtered = allItems.filter((item) => {
+  const filtered = allItems.filter((item) => {
     if (activeEntity !== "ALL" && item.entity !== activeEntity) return false;
     if (src !== "ALL" && item.source !== src) return false;
     if (q) {
@@ -112,35 +151,31 @@ function renderArchive() {
 
   archiveGrid.innerHTML = "";
   if (slice.length === 0) {
-    archiveGrid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;">No matching assets found.</p>`;
+    archiveGrid.innerHTML = `<p style="padding:1.5rem 0;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:0.8rem;">No catalogued works match that filter.</p>`;
   } else {
-    for (const item of slice) {
-      const card = document.createElement("a");
-      card.className = "asset-card";
-      card.href = item.link;
-      card.target = "_blank";
-      card.rel = "noopener";
+    slice.forEach((item, i) => {
+      const row = document.createElement("a");
+      row.className = "file-row";
+      row.href = item.link;
+      row.target = "_blank";
+      row.rel = "noopener";
 
-      const metaLabel = item.source === "Canva" ? "Canva" : "Local";
-      const fileLabel = item.files > 1 ? `${item.files} files · ${item.fileType}` : item.fileType || "File";
-      const dateLabel = item.created || "Undated";
+      const num = String(i + 1).padStart(3, "0");
+      const typeLabel = item.files > 1 ? `${item.files} · ${item.fileType}` : item.fileType || "FILE";
+      const dateLabel = item.created || "—";
 
-      card.innerHTML = `
-        <div class="asset-top">
-          <span>${escapeHtml(item.entity)}</span>
-          <span class="asset-tag">${escapeHtml(metaLabel)}</span>
-        </div>
-        <h3 class="asset-title">${escapeHtml(item.title)}</h3>
-        <div class="asset-bottom">
-          <span>${escapeHtml(fileLabel)}</span>
-          <span>${escapeHtml(dateLabel)}</span>
-        </div>
+      row.innerHTML = `
+        <span class="file-num">NO. ${num}</span>
+        <span class="file-title">${escapeHtml(item.title)}</span>
+        <span class="file-entity">${escapeHtml(item.entity)}</span>
+        <span class="file-type">${escapeHtml(typeLabel)}</span>
+        <span class="file-date">${escapeHtml(dateLabel)}</span>
       `;
-      archiveGrid.appendChild(card);
-    }
+      archiveGrid.appendChild(row);
+    });
   }
 
-  showingCount.textContent = `Showing ${slice.length} of ${items.length} matching assets`;
+  showingCount.textContent = `SHOWING ${slice.length} OF ${items.length} CATALOGUED WORKS`;
   loadMoreBtn.hidden = slice.length >= items.length;
 }
 
@@ -152,21 +187,9 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-searchInput.addEventListener("input", () => {
-  visibleLimit = PAGE_SIZE;
-  renderArchive();
-});
-
-sourceFilter.addEventListener("change", () => {
-  visibleLimit = PAGE_SIZE;
-  renderArchive();
-});
-
+searchInput.addEventListener("input", () => { visibleLimit = PAGE_SIZE; renderArchive(); });
+sourceFilter.addEventListener("change", () => { visibleLimit = PAGE_SIZE; renderArchive(); });
 sortSelect.addEventListener("change", renderArchive);
-
-loadMoreBtn.addEventListener("click", () => {
-  visibleLimit += PAGE_SIZE * 2;
-  renderArchive();
-});
+loadMoreBtn.addEventListener("click", () => { visibleLimit += 48; renderArchive(); });
 
 init();
