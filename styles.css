@@ -452,7 +452,7 @@ body {
 }
 
 .exhibit-info p {
-  margin: 0 0 1.25rem;
+  margin: 0 0 2.75rem;
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -465,7 +465,8 @@ body {
   border-radius: 999px;
   border: 1px solid var(--border);
   color: var(--ink);
-  margin-bottom: 1.35rem;
+  margin-right: 0.85rem;
+  margin-bottom: 0.85rem;
 }
 
 .exhibit-link {
