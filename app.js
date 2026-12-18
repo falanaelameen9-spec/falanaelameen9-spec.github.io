@@ -175,7 +175,7 @@ function renderArchive() {
 
   archiveGrid.innerHTML = "";
   if (slice.length === 0) {
-    archiveGrid.innerHTML = `<p style="padding:1.5rem 0;color:var(--muted);font-family:'Fragment Mono',monospace;font-size:0.78rem;">No matching works found.</p>`;
+    archiveGrid.innerHTML = `<p style="padding:1.5rem 0;color:var(--muted);font-family:'Open Sans',monospace;font-size:0.78rem;">No matching works found.</p>`;
   } else {
     slice.forEach((item, i) => {
       const row = document.createElement("a");

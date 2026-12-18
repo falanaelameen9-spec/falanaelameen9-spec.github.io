@@ -84,7 +84,7 @@ body {
   opacity: 0;
   display: grid;
   place-items: center;
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 9px;
   letter-spacing: 0.08em;
   color: var(--bg);
@@ -163,7 +163,7 @@ body {
 }
 
 .room-pill {
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.66rem;
   letter-spacing: 0.1em;
   color: var(--muted);
@@ -208,7 +208,7 @@ body {
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow: var(--specular);
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -377,7 +377,7 @@ body {
 }
 
 .metric-label {
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -433,7 +433,7 @@ body {
 .exhibit-tags {
   display: flex;
   justify-content: space-between;
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -459,7 +459,7 @@ body {
 
 .exhibit-proof {
   display: inline-block;
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.68rem;
   padding: 0.38rem 0.75rem;
   border-radius: 999px;
@@ -526,7 +526,7 @@ body {
 .plinth-foot {
   display: flex;
   justify-content: space-between;
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   opacity: 0.8;
@@ -569,7 +569,7 @@ body {
 }
 
 .mono-num {
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -607,7 +607,7 @@ body {
   position: relative;
   display: flex;
   justify-content: space-between;
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -634,7 +634,7 @@ body {
   gap: 0.2rem;
 }
 
-.bp-node span { font-family: "Fragment Mono", monospace; font-size: 0.68rem; color: var(--muted); }
+.bp-node span { font-family: "Open Sans", monospace; font-size: 0.68rem; color: var(--muted); }
 .bp-node strong { font-size: 0.95rem; }
 .bp-node small { font-size: 0.78rem; color: var(--muted); }
 
@@ -653,7 +653,7 @@ body {
 
 .t-left { display: flex; flex-direction: column; gap: 0.2rem; }
 .t-left strong { font-size: 1.05rem; letter-spacing: -0.015em; }
-.t-left span { font-family: "Fragment Mono", monospace; font-size: 0.7rem; color: var(--muted); }
+.t-left span { font-family: "Open Sans", monospace; font-size: 0.7rem; color: var(--muted); }
 .t-right { font-size: 0.94rem; color: var(--muted); }
 
 /* Archive Flat Files */
@@ -674,7 +674,7 @@ body {
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow: var(--specular);
   color: var(--ink);
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.8rem;
 }
 
@@ -689,7 +689,7 @@ body {
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow: var(--specular);
   color: var(--ink);
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.76rem;
 }
 
@@ -706,7 +706,7 @@ body {
   border: 1px solid var(--border);
   background: transparent;
   color: var(--muted);
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.68rem;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -742,7 +742,7 @@ body {
 .file-entity,
 .file-type,
 .file-date {
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.7rem;
   color: var(--muted);
 }
@@ -759,7 +759,7 @@ body {
 .file-date { text-align: right; }
 
 .load-more-wrap { margin-top: 2rem; text-align: center; }
-.showing-count { margin-top: 0.75rem; font-family: "Fragment Mono", monospace; font-size: 0.7rem; color: var(--muted); }
+.showing-count { margin-top: 0.75rem; font-family: "Open Sans", monospace; font-size: 0.7rem; color: var(--muted); }
 
 /* Closing CTA Band (always dark museum finale) */
 .cta-band {
@@ -783,7 +783,7 @@ body {
   white-space: nowrap;
   border-bottom: 1px solid var(--border);
   padding: 1.15rem 0;
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -823,7 +823,7 @@ body {
 
 .live-date {
   margin-top: 0.45rem;
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.72rem;
   color: var(--muted);
   text-transform: uppercase;
@@ -845,7 +845,7 @@ body {
 }
 
 .f-head {
-  font-family: "Fragment Mono", monospace;
+  font-family: "Open Sans", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
