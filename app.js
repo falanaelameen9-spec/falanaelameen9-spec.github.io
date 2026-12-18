@@ -14,15 +14,17 @@ const showingCount = document.getElementById("showingCount");
 const archiveStats = document.getElementById("archiveStats");
 const heroCount = document.getElementById("heroCount");
 const themeToggle = document.getElementById("themeToggle");
-const roomIndicator = document.getElementById("roomIndicator");
+const roomPill = document.getElementById("roomPill");
 const progressBar = document.getElementById("progressBar");
+const cursorDot = document.getElementById("cursorDot");
+const liveClock = document.getElementById("liveClock");
+const liveDate = document.getElementById("liveDate");
 
-const rooms = Array.from(document.querySelectorAll("section.room"));
-const railLinks = Array.from(document.querySelectorAll(".room-rail a"));
+const rooms = Array.from(document.querySelectorAll("[data-room]"));
 
-// Gallery lighting toggle
+// Theme persistence (obsidian default, crisp white toggle)
 const savedTheme = localStorage.getItem("flow-theme");
-if (savedTheme === "dark" || savedTheme === "light") {
+if (savedTheme === "light" || savedTheme === "dark") {
   document.documentElement.setAttribute("data-theme", savedTheme);
 }
 themeToggle.addEventListener("click", () => {
@@ -31,8 +33,32 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("flow-theme", next);
 });
 
-// Room scroll-spy & progress bar
-function updateGalleryProgress() {
+// Live Lagos / WAT clock in footer
+function updateClock() {
+  const now = new Date();
+  try {
+    liveClock.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Lagos",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }).format(now).toUpperCase();
+    liveDate.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Lagos",
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }).format(now) + " · WAT";
+  } catch {
+    liveClock.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+// Scroll progress bar & current room pill
+function updateProgress() {
   const scrollTop = window.scrollY;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const pct = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
@@ -40,33 +66,33 @@ function updateGalleryProgress() {
 
   let current = rooms[0];
   for (const r of rooms) {
-    if (r.getBoundingClientRect().top <= window.innerHeight * 0.38) {
-      current = r;
-    }
+    if (r.getBoundingClientRect().top <= window.innerHeight * 0.4) current = r;
   }
-  if (current) {
-    roomIndicator.textContent = current.dataset.label || "";
-    railLinks.forEach((a) => {
-      a.classList.toggle("active", a.dataset.room === current.id);
-    });
-  }
+  if (current) roomPill.textContent = current.dataset.room;
 }
-window.addEventListener("scroll", updateGalleryProgress, { passive: true });
-updateGalleryProgress();
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
 
-// Keyboard walkthrough navigation (Left/Right arrow keys between rooms)
-document.addEventListener("keydown", (e) => {
-  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
-  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  const idx = rooms.findIndex((r) => r.getBoundingClientRect().top >= -120 && r.getBoundingClientRect().top <= window.innerHeight * 0.55);
-  const currentIdx = idx === -1 ? 0 : idx;
-  const nextIdx = e.key === "ArrowRight"
-    ? Math.min(rooms.length - 1, currentIdx + 1)
-    : Math.max(0, currentIdx - 1);
-  rooms[nextIdx].scrollIntoView({ behavior: "smooth" });
-});
+// Minimal custom cursor (desktop pointers only)
+if (window.matchMedia("(pointer: fine)").matches && cursorDot) {
+  window.addEventListener("mousemove", (e) => {
+    cursorDot.style.opacity = "1";
+    cursorDot.style.left = `${e.clientX}px`;
+    cursorDot.style.top = `${e.clientY}px`;
+  });
+  document.querySelectorAll("[data-cursor]").forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      cursorDot.classList.add("active");
+      cursorDot.textContent = el.dataset.cursor || "VIEW";
+    });
+    el.addEventListener("mouseleave", () => {
+      cursorDot.classList.remove("active");
+      cursorDot.textContent = "";
+    });
+  });
+}
 
-// Quick filter links from wall plaques
+// Quick filters from showcase plinths
 document.querySelectorAll("[data-filter]").forEach((el) => {
   el.addEventListener("click", () => {
     searchInput.value = el.getAttribute("data-filter");
@@ -88,16 +114,14 @@ async function init() {
     renderPills();
     renderArchive();
   } catch (err) {
-    archiveStats.textContent = "Catalogue unavailable.";
+    archiveStats.textContent = "Could not load archive data.";
     console.error(err);
   }
 }
 
 function renderPills() {
   const counts = {};
-  for (const item of allItems) {
-    counts[item.entity] = (counts[item.entity] || 0) + 1;
-  }
+  for (const item of allItems) counts[item.entity] = (counts[item.entity] || 0) + 1;
   const entities = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
   const buttons = [
     { key: "ALL", label: `All (${allItems.length})` },
@@ -151,7 +175,7 @@ function renderArchive() {
 
   archiveGrid.innerHTML = "";
   if (slice.length === 0) {
-    archiveGrid.innerHTML = `<p style="padding:1.5rem 0;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:0.8rem;">No catalogued works match that filter.</p>`;
+    archiveGrid.innerHTML = `<p style="padding:1.5rem 0;color:var(--muted);font-family:'Fragment Mono',monospace;font-size:0.78rem;">No matching works found.</p>`;
   } else {
     slice.forEach((item, i) => {
       const row = document.createElement("a");

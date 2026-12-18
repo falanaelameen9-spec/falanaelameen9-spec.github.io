@@ -1,293 +1,324 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flow — A Gallery by El-Ameen Falana</title>
-  <meta name="description" content="Walk through Flow — the curated brand identity, editorial, and visual systems gallery of El-Ameen Falana." />
+  <title>Flow — El-Ameen Falana | Brand Identity &amp; Editorial Systems</title>
+  <meta name="description" content="Flow is the Brand Identity &amp; Editorial Systems gallery of El-Ameen Falana — 400L clinical medical student (MBBS, LAUTECH)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle Top Gallery Guide -->
-  <header class="gallery-nav">
-    <div class="nav-inner">
-      <a href="#foyer" class="nav-brand">
-        <span class="nav-wordmark">Flow</span>
-        <span class="nav-by">El-Ameen Falana</span>
+  <!-- Custom Minimal Cursor (desktop only) -->
+  <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Sticky Frosted Gallery Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">Flow <span class="muted">/ El-Ameen</span></span>
       </a>
-      <nav class="room-rail" aria-label="Exhibition rooms">
-        <a href="#foyer" data-room="foyer" class="active">00 Foyer</a>
-        <a href="#room-editorial" data-room="room-editorial">01 Editorial</a>
-        <a href="#room-brand" data-room="room-brand">02 Brand</a>
-        <a href="#room-leadership" data-room="room-leadership">03 Leadership</a>
-        <a href="#room-systems" data-room="room-systems">04 Systems</a>
-        <a href="#flat-files" data-room="flat-files">05 Flat Files</a>
-        <a href="#colophon" data-room="colophon">Colophon</a>
+      <nav class="nav-links" aria-label="Exhibition navigation">
+        <a href="#selected-work">Selected Work</a>
+        <a href="#process">Process</a>
+        <a href="#timeline">Leadership</a>
+        <a href="#archive">Archive</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <div class="nav-right">
-        <span id="roomIndicator" class="room-indicator">ROOM 00 / 05</span>
-        <button id="themeToggle" class="theme-btn" aria-label="Switch gallery lighting" title="Switch gallery lighting (Day / Night)">◐</button>
+      <div class="header-right">
+        <span id="roomPill" class="room-pill">00 · FOYER</span>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle daylight or obsidian gallery mode" title="Switch lighting">◐</button>
       </div>
     </div>
-    <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+    <div class="scroll-progress"><div id="progressBar" class="progress-bar"></div></div>
   </header>
 
-  <main>
-    <!-- ROOM 00: THE FOYER -->
-    <section id="foyer" class="room room-foyer" data-label="ROOM 00 / 05">
-      <div class="gallery-frame foyer-inner">
-        <p class="wall-label">EXHIBITION · 2025—2026 · CURATED BY FLOW</p>
-        <h1 class="foyer-title">
-          The Architecture of <em>Clarity.</em>
+  <main id="top">
+    <!-- HERO / FOYER -->
+    <section class="hero" data-room="00 · FOYER">
+      <div class="container hero-inner">
+        <div class="eyebrow-pill">
+          <span class="live-dot"></span>
+          <span>Brand Identity · Editorial Systems · LAUTECH</span>
+        </div>
+        <h1 class="hero-title">
+          El-Ameen Falana
+          <span class="tone-muted">crafting clear brand identities &amp; editorial systems under</span>
+          <em>Flow.</em>
         </h1>
-        <p class="foyer-statement">
-          Welcome to <strong>Flow</strong> — the working gallery of <strong>El-Ameen Falana</strong>, a 400-level clinical medical student (MBBS, LAUTECH) crafting Brand Identity, Editorial Systems, and frictionless Visual Communications.
+        <p class="hero-sub">
+          A quiet, friction-free practice built by a 400-level clinical medical student (MBBS, LAUTECH). One clear front door: <strong>Brand Identity</strong> (Major) and <strong>Editorial &amp; Visual Communications</strong> (Minor).
         </p>
-        <div class="foyer-actions">
-          <a href="#room-editorial" class="btn-gallery">Enter Room 01 →</a>
-          <a href="#flat-files" class="btn-quiet">Skip to Flat Files (<span id="heroCount">196</span> Works)</a>
+        <div class="hero-actions">
+          <a href="#selected-work" class="btn btn-solid">Enter Exhibition ↓</a>
+          <a href="https://www.behance.net/el-ameenfalana" target="_blank" rel="noopener" class="btn btn-ghost">Behance ↗</a>
+          <a href="https://www.linkedin.com/in/el-ameen-falana-638bb1222" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
         </div>
-        <div class="foyer-directory">
-          <div>
-            <span class="dir-num">01</span>
-            <span>Editorial &amp; Print</span>
-          </div>
-          <div>
-            <span class="dir-num">02</span>
-            <span>Brand &amp; Identity</span>
-          </div>
-          <div>
-            <span class="dir-num">03</span>
-            <span>Leadership &amp; Impact</span>
-          </div>
-          <div>
-            <span class="dir-num">04</span>
-            <span>Systems &amp; Clinical UX</span>
-          </div>
-          <div>
-            <span class="dir-num">05</span>
-            <span>The Flat Files Archive</span>
-          </div>
+      </div>
+
+      <!-- Sculptural 1px Architectural Hairline Grid Visual -->
+      <div class="hero-sculpture" aria-hidden="true">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="axis axis-h"></div>
+        <div class="axis axis-v"></div>
+      </div>
+    </section>
+
+    <!-- METRIC STRIP (Proxio-inspired clean tonal numbers) -->
+    <section class="metrics-band">
+      <div class="container metrics-grid">
+        <div class="metric-cell">
+          <span class="metric-num" id="heroCount">196</span>
+          <span class="metric-label">Catalogued Works in Drive</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">40</span>
+          <span class="metric-label">Teams Scaled · Hult Prize</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">74</span>
+          <span class="metric-label">Participants · TBDN Hub</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">10</span>
+          <span class="metric-label">Creative Team Directed · TRC</span>
         </div>
       </div>
     </section>
 
-    <!-- ROOM 01: EDITORIAL & PUBLICATIONS -->
-    <section id="room-editorial" class="room room-wall" data-label="ROOM 01 / 05">
-      <div class="gallery-frame">
-        <div class="room-header">
-          <p class="wall-label">ROOM 01 · EDITORIAL &amp; VISUAL COMMUNICATIONS</p>
-          <h2>Where dense research becomes calm typography.</h2>
+    <!-- SELECTED WORK: ASYMMETRIC GALLERY CORRIDOR (Tariq-inspired split rows) -->
+    <section id="selected-work" class="section" data-room="01 · EXHIBITION">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow-pill">Selected Work</span>
+          <h2 class="section-heading">Curated <span class="tone-muted">Exhibition</span></h2>
+          <p class="section-desc">Each project occupies its own wall space — framed by discipline, year, outcome, and direct archival access.</p>
         </div>
 
-        <article class="exhibit exhibit-hero">
-          <div class="exhibit-canvas canvas-editorial">
-            <div class="canvas-mat">
-              <div class="canvas-inner">
-                <span class="canvas-index">VOL. 3 · NO. 1</span>
-                <p class="canvas-display">LAUMED<br /><em>Journal</em></p>
-                <span class="canvas-sub">Swiss-Grid Tables · Figures · Master Pages</span>
+        <div class="exhibition-corridor">
+          <!-- Work 01 -->
+          <article class="exhibit-row">
+            <div class="exhibit-info">
+              <div class="exhibit-tags">
+                <span>01 / Editorial Systems</span>
+                <span>2026</span>
               </div>
+              <h3>LAUMED Journal Vol. 3</h3>
+              <p>AI-assisted editorial production pipeline combining Gemini (research &amp; grid scrutiny), Figma AI (spread archetypes), Affinity (final typesetting), and Photoshop (covers).</p>
+              <div class="exhibit-proof">26 Canva collections · Swiss-grid tables &amp; figures pack</div>
+              <a href="https://drive.google.com/drive/folders/1eiNGSBp_YPDnlzBuZ6uku9vrFQcsqlH5" target="_blank" rel="noopener" class="exhibit-link">Inspect Drive Room ↗</a>
             </div>
-          </div>
-          <div class="plaque">
-            <span class="plaque-id">PLATE 01 · 2026</span>
-            <h3>LAUMED Journal Vol. 3</h3>
-            <p class="plaque-medium">Editorial Pipeline · Gemini, Figma AI, Affinity, Photoshop</p>
-            <p class="plaque-body">
-              Separating research and design-guide scrutiny from final print execution. Built master spread archetypes in Figma AI, typeset final editions and Swiss-grid table/figure packs in Affinity, and composited covers in Photoshop.
-            </p>
-            <div class="plaque-foot">
-              <span>26 Canva collections · Full Edition &amp; 8 Articles</span>
-              <a href="https://drive.google.com/drive/folders/1eiNGSBp_YPDnlzBuZ6uku9vrFQcsqlH5" target="_blank" rel="noopener">Inspect Collection ↗</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
+            <a href="https://drive.google.com/drive/folders/1eiNGSBp_YPDnlzBuZ6uku9vrFQcsqlH5" target="_blank" rel="noopener" class="plinth plinth-cobalt" data-cursor="VIEW">
+              <div class="plinth-top"><span>VOL. 3 · NO. 1</span><span>EDITORIAL</span></div>
+              <div class="plinth-art">LAUMED<br /><em>Journal</em></div>
+              <div class="plinth-foot"><span>Full Edition · 8 Articles · Master Pages</span><span>↗</span></div>
+            </a>
+          </article>
 
-    <!-- ROOM 02: BRAND & IDENTITY -->
-    <section id="room-brand" class="room room-wall room-tinted" data-label="ROOM 02 / 05">
-      <div class="gallery-frame">
-        <div class="room-header">
-          <p class="wall-label">ROOM 02 · BRAND IDENTITY (MAJOR STOREFRONT)</p>
-          <h2>One clear front door. Built to remove friction.</h2>
-        </div>
-
-        <div class="exhibit-pair">
-          <article class="exhibit">
-            <div class="exhibit-canvas canvas-secuara">
-              <div class="canvas-mat">
-                <div class="canvas-inner">
-                  <span class="canvas-index">BRAND · AUDIT</span>
-                  <p class="canvas-display">Secuara</p>
-                  <span class="canvas-sub">Style Board · 17-Page Performance Audit</span>
-                </div>
+          <!-- Work 02 -->
+          <article class="exhibit-row exhibit-flip">
+            <div class="exhibit-info">
+              <div class="exhibit-tags">
+                <span>02 / Brand &amp; Audit</span>
+                <span>2025</span>
               </div>
-            </div>
-            <div class="plaque">
-              <span class="plaque-id">PLATE 02 · 2025</span>
               <h3>Secuara Technology</h3>
-              <p class="plaque-medium">Brand Style Board · Product Marketing · Carousel Series</p>
-              <p class="plaque-body">
-                Unified visual identity direction alongside an Instagram performance audit and educational cybersecurity carousel system built to translate technical risk into clear visual stories.
-              </p>
-              <div class="plaque-foot">
-                <span>17-page audit · Multi-slide series</span>
-                <a href="#flat-files" data-filter="Secuara">View in Flat Files ↓</a>
-              </div>
+              <p>Cohesive brand style board, 17-page Instagram performance audit, and cybersecurity carousel series built to turn technical risk into clear visual storytelling.</p>
+              <div class="exhibit-proof">Style board · 17-page audit · Multi-slide series</div>
+              <a href="#archive" class="exhibit-link" data-filter="Secuara">Filter in Flat Files ↓</a>
             </div>
+            <a href="#archive" class="plinth plinth-emerald" data-filter="Secuara" data-cursor="OPEN">
+              <div class="plinth-top"><span>BRAND IDENTITY</span><span>AUDIT</span></div>
+              <div class="plinth-art">Secuara</div>
+              <div class="plinth-foot"><span>Style Board · Product Marketing</span><span>↓</span></div>
+            </a>
           </article>
 
-          <article class="exhibit">
-            <div class="exhibit-canvas canvas-drip">
-              <div class="canvas-mat">
-                <div class="canvas-inner">
-                  <span class="canvas-index">IDENTITY · PRINT</span>
-                  <p class="canvas-display">DRIP<em>DR</em></p>
-                  <span class="canvas-sub">Wordmarks · SVG Assets · Business Cards</span>
-                </div>
+          <!-- Work 03 -->
+          <article class="exhibit-row">
+            <div class="exhibit-info">
+              <div class="exhibit-tags">
+                <span>03 / Creative Direction</span>
+                <span>2025—2026</span>
               </div>
-            </div>
-            <div class="plaque">
-              <span class="plaque-id">PLATE 03 · 2025</span>
-              <h3>DRIPDR Brand System</h3>
-              <p class="plaque-medium">Logo Marks · Vector Assets · Print Collateral</p>
-              <p class="plaque-body">
-                Complete visual identity suite spanning monochrome SVG logos, presentation boards, and print-ready business card mockups archived cleanly for deployment.
-              </p>
-              <div class="plaque-foot">
-                <span>25 archived export assets</span>
-                <a href="https://drive.google.com/drive/folders/11tCHaGZyNVTnUljkY8C4zmxEz46ykBVP" target="_blank" rel="noopener">Inspect Collection ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ROOM 03: LEADERSHIP & IMPACT -->
-    <section id="room-leadership" class="room room-wall" data-label="ROOM 03 / 05">
-      <div class="gallery-frame">
-        <div class="room-header">
-          <p class="wall-label">ROOM 03 · LEADERSHIP, CAMPAIGNS &amp; ALTITUDE</p>
-          <h2>Owning messy problems and shipping with teams.</h2>
-        </div>
-
-        <div class="exhibit-trio">
-          <article class="exhibit">
-            <div class="exhibit-canvas canvas-trc">
-              <div class="canvas-mat">
-                <div class="canvas-inner">
-                  <span class="canvas-index">CREATIVE LEAD</span>
-                  <p class="canvas-display">TRC</p>
-                  <span class="canvas-sub">10-Person Creative Team</span>
-                </div>
-              </div>
-            </div>
-            <div class="plaque">
-              <span class="plaque-id">PLATE 04</span>
               <h3>The Reform Circle</h3>
-              <p class="plaque-medium">Creative Direction · Campaigns · Style Board</p>
-              <p class="plaque-body">Directed a 10-person creative team delivering roundtable identities, Reform 23/03 editorial series, and global-context presentation decks.</p>
-              <div class="plaque-foot">
-                <span>13 archived works</span>
-                <a href="https://drive.google.com/drive/folders/1V0Ie3JP1sVOnD7UZPkChqh_Bm6fNYAo4" target="_blank" rel="noopener">Open Room ↗</a>
-              </div>
+              <p>Directed a 10-person creative team delivering campaign visual systems, style boards, Reform 23/03 editorial series, roundtable identities, and presentations.</p>
+              <div class="exhibit-proof">10-person creative team · 13 archived assets</div>
+              <a href="https://drive.google.com/drive/folders/1V0Ie3JP1sVOnD7UZPkChqh_Bm6fNYAo4" target="_blank" rel="noopener" class="exhibit-link">Inspect Drive Room ↗</a>
             </div>
+            <a href="https://drive.google.com/drive/folders/1V0Ie3JP1sVOnD7UZPkChqh_Bm6fNYAo4" target="_blank" rel="noopener" class="plinth plinth-terracotta" data-cursor="VIEW">
+              <div class="plinth-top"><span>CREATIVE LEAD</span><span>CAMPAIGNS</span></div>
+              <div class="plinth-art">TRC</div>
+              <div class="plinth-foot"><span>Style Board · Reform 23/03 · Decks</span><span>↗</span></div>
+            </a>
           </article>
 
-          <article class="exhibit">
-            <div class="exhibit-canvas canvas-hpl">
-              <div class="canvas-mat">
-                <div class="canvas-inner">
-                  <span class="canvas-index">PARTNERSHIPS LEAD</span>
-                  <p class="canvas-display">Hult<br /><em>Prize</em></p>
-                  <span class="canvas-sub">40 Teams · 7 Partners · 15 Fundraisers</span>
-                </div>
+          <!-- Work 04 -->
+          <article class="exhibit-row exhibit-flip">
+            <div class="exhibit-info">
+              <div class="exhibit-tags">
+                <span>04 / Partnerships &amp; Decks</span>
+                <span>2025—2026</span>
               </div>
-            </div>
-            <div class="plaque">
-              <span class="plaque-id">PLATE 05</span>
               <h3>Hult Prize LAUTECH</h3>
-              <p class="plaque-medium">Proposals · Outreach Decks · Progress Reports</p>
-              <p class="plaque-body">Managed a 7-person partnerships team and 15 fundraisers to scale Hult Prize LAUTECH to 40 teams with cohesive outreach and reporting assets.</p>
-              <div class="plaque-foot">
-                <span>7 archived works</span>
-                <a href="https://drive.google.com/drive/folders/1uSSRMVKZ8d2FtQLvtHVrwyfw2fzyBFwG" target="_blank" rel="noopener">Open Room ↗</a>
-              </div>
+              <p>Managed a 7-person partnerships team and 15 fundraisers to scale the campus edition to 40 teams — authoring proposals, outreach decks, and progress reports.</p>
+              <div class="exhibit-proof">40 teams scaled · 7 partners · 15 fundraisers</div>
+              <a href="https://drive.google.com/drive/folders/1uSSRMVKZ8d2FtQLvtHVrwyfw2fzyBFwG" target="_blank" rel="noopener" class="exhibit-link">Inspect Drive Room ↗</a>
             </div>
+            <a href="https://drive.google.com/drive/folders/1uSSRMVKZ8d2FtQLvtHVrwyfw2fzyBFwG" target="_blank" rel="noopener" class="plinth plinth-plum" data-cursor="VIEW">
+              <div class="plinth-top"><span>PARTNERSHIPS LEAD</span><span>HPL</span></div>
+              <div class="plinth-art">Hult <em>Prize</em></div>
+              <div class="plinth-foot"><span>Outreach Decks · Proposals · Reports</span><span>↗</span></div>
+            </a>
           </article>
 
-          <article class="exhibit">
-            <div class="exhibit-canvas canvas-tbdn">
-              <div class="canvas-mat">
-                <div class="canvas-inner">
-                  <span class="canvas-index">CAMPUS HUB</span>
-                  <p class="canvas-display">TBDN</p>
-                  <span class="canvas-sub">74 Participants · 35 Pints Collected</span>
-                </div>
+          <!-- Work 05 -->
+          <article class="exhibit-row">
+            <div class="exhibit-info">
+              <div class="exhibit-tags">
+                <span>05 / Operations &amp; Advocacy</span>
+                <span>2025—2026</span>
               </div>
-            </div>
-            <div class="plaque">
-              <span class="plaque-id">PLATE 06</span>
               <h3>The Blood Drive Network</h3>
-              <p class="plaque-medium">Hospital Logistics · MOUs · Letterheads</p>
-              <p class="plaque-body">Ran multi-stakeholder hospital logistics, formal MOU documentation, and campus execution for the LAUTECH blood drive hub.</p>
-              <div class="plaque-foot">
-                <span>74 participants · 35 pints</span>
-                <a href="https://drive.google.com/drive/folders/1jTSc4RiRbu5r9vRSMhC2qdvqFBB2BNaP" target="_blank" rel="noopener">Open Room ↗</a>
-              </div>
+              <p>Coordinated multi-stakeholder hospital logistics, formal MOU documentation, official letterheads, and campus execution for the LAUTECH blood drive hub.</p>
+              <div class="exhibit-proof">74 participants · 35 pints collected</div>
+              <a href="https://drive.google.com/drive/folders/1jTSc4RiRbu5r9vRSMhC2qdvqFBB2BNaP" target="_blank" rel="noopener" class="exhibit-link">Inspect Drive Room ↗</a>
             </div>
+            <a href="https://drive.google.com/drive/folders/1jTSc4RiRbu5r9vRSMhC2qdvqFBB2BNaP" target="_blank" rel="noopener" class="plinth plinth-crimson" data-cursor="VIEW">
+              <div class="plinth-top"><span>CAMPUS HUB</span><span>LOGISTICS</span></div>
+              <div class="plinth-art">TBDN</div>
+              <div class="plinth-foot"><span>74 Participants · 35 Pints Collected</span><span>↗</span></div>
+            </a>
+          </article>
+
+          <!-- Work 06 -->
+          <article class="exhibit-row exhibit-flip">
+            <div class="exhibit-info">
+              <div class="exhibit-tags">
+                <span>06 / Identity System</span>
+                <span>2025</span>
+              </div>
+              <h3>DRIPDR Brand Suite</h3>
+              <p>Complete monochrome identity system covering scalable SVG marks, wordmark variants, presentation boards, and print-ready business card mockups.</p>
+              <div class="exhibit-proof">25 archived export assets</div>
+              <a href="https://drive.google.com/drive/folders/11tCHaGZyNVTnUljkY8C4zmxEz46ykBVP" target="_blank" rel="noopener" class="exhibit-link">Inspect Drive Room ↗</a>
+            </div>
+            <a href="https://drive.google.com/drive/folders/11tCHaGZyNVTnUljkY8C4zmxEz46ykBVP" target="_blank" rel="noopener" class="plinth plinth-sand" data-cursor="VIEW">
+              <div class="plinth-top"><span>IDENTITY · PRINT</span><span>SVG</span></div>
+              <div class="plinth-art">DRIP<em>DR</em></div>
+              <div class="plinth-foot"><span>Marks · Mockups · Print Collateral</span><span>↗</span></div>
+            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ROOM 04: SYSTEMS, UX & CLINICAL LENS -->
-    <section id="room-systems" class="room room-wall room-tinted" data-label="ROOM 04 / 05">
-      <div class="gallery-frame">
-        <div class="room-header">
-          <p class="wall-label">ROOM 04 · THE ENGINE ROOM</p>
-          <h2>Hidden multipliers behind every finished piece.</h2>
+    <!-- PROCESS / BLUEPRINT ARTIFACT (Tariq's Process Grid + Harvest Loop) -->
+    <section id="process" class="section section-surface" data-room="02 · PROCESS">
+      <div class="container process-split">
+        <div>
+          <span class="eyebrow-pill">The Process</span>
+          <h2 class="section-heading">Harvest, <span class="tone-muted">don't just finish.</span></h2>
+          <p class="section-desc">One Major (Brand Identity) and one Minor (Editorial Systems) keep the front door simple — while Notion, UXR, and clinical rigor sharpen every build behind the scenes.</p>
+
+          <div class="storefront-stack">
+            <div class="storefront-item">
+              <span class="mono-num">MAJOR</span>
+              <div>
+                <strong>Brand Identity</strong>
+                <p>Logos, style boards, visual guidelines &amp; clean handover kits.</p>
+              </div>
+            </div>
+            <div class="storefront-item">
+              <span class="mono-num">MINOR</span>
+              <div>
+                <strong>Editorial &amp; Visual Communications</strong>
+                <p>Journals, reports, pitch decks &amp; campaign carousel systems.</p>
+              </div>
+            </div>
+            <div class="storefront-item">
+              <span class="mono-num">ENGINE</span>
+              <div>
+                <strong>Systems, UXR &amp; Clinical Lens</strong>
+                <p>Notion workspaces, RES Q CODE (3rd place), TikTok AI UX Research &amp; MBBS 400L.</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="engine-grid">
-          <div class="engine-card">
-            <span class="plaque-id">STUDY 01 · HEALTH-TECH UX</span>
-            <h3>RES Q CODE</h3>
-            <p>3rd place at the NeuroEmerge co-creation workshop — grounded directly in clinical postings where broken workflows carry real human urgency.</p>
+        <div class="blueprint-card" aria-label="Flow Harvest Loop Blueprint">
+          <div class="bp-grid"></div>
+          <div class="bp-header">
+            <span>FLOW · EXIT GATE BLUEPRINT</span>
+            <span>GRID 4×1 · 90°</span>
           </div>
-          <div class="engine-card">
-            <span class="plaque-id">STUDY 02 · UX RESEARCH</span>
-            <h3>TikTok AI UX Research</h3>
-            <p>Independent research study diagnosing user friction points, mental models, and workflow clarity around AI-assisted experiences.</p>
+          <div class="bp-steps">
+            <div class="bp-node"><span>01</span><strong>Shipped Link</strong><small>Live URL / Print-ready file</small></div>
+            <div class="bp-node"><span>02</span><strong>Reusable Template</strong><small>Master pages &amp; brand kit</small></div>
+            <div class="bp-node"><span>03</span><strong>Archived Proof</strong><small>Synced to Drive &amp; Sheet</small></div>
+            <div class="bp-node"><span>04</span><strong>Public Breakdown</strong><small>Case study &amp; takeaways</small></div>
           </div>
-          <div class="engine-card">
-            <span class="plaque-id">SYSTEM 01 · OPERATIONS</span>
-            <h3>Notion LAUTECH Campus Lead</h3>
-            <p>Operating systems, project hubs, and automated Drive-to-Sheets portfolio pipelines built to eliminate manual tracking.</p>
-            <a href="https://github.com/falanaelameen9-spec/flow-portfolio-sync" target="_blank" rel="noopener" class="inline-link">Inspect Sync Engine on GitHub ↗</a>
+          <div class="bp-foot">
+            <a href="https://github.com/falanaelameen9-spec/flow-portfolio-sync" target="_blank" rel="noopener">Inspect Sync Engine on GitHub ↗</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ROOM 05: THE FLAT FILES (ARCHIVE) -->
-    <section id="flat-files" class="room room-wall" data-label="ROOM 05 / 05">
-      <div class="gallery-frame">
-        <div class="room-header">
-          <p class="wall-label">ROOM 05 · THE FLAT FILES (COMPLETE ARCHIVE)</p>
-          <h2>Every catalogued export, linked to Drive.</h2>
-          <p class="room-sub" id="archiveStats">Opening drawers…</p>
+    <!-- LEADERSHIP & CAREER TIMELINE (Proxio horizontal-ruled rows) -->
+    <section id="timeline" class="section" data-room="03 · LEADERSHIP">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow-pill">Leadership &amp; Altitude</span>
+          <h2 class="section-heading">Experience <span class="tone-muted">&amp; Proof</span></h2>
         </div>
 
-        <div class="drawer-controls">
-          <input type="search" id="searchInput" class="search-input" placeholder="Search catalogue by title, entity, or format…" aria-label="Search archive" />
-          <div class="select-row">
+        <div class="timeline-list">
+          <div class="timeline-row">
+            <div class="t-left"><strong>Flow</strong><span>Founder &amp; Lead Designer · 2025—Present</span></div>
+            <div class="t-right">Simplified 1 Major / 1 Minor practice delivering Brand Identity, LAUMED Journal Vol. 3 editorial pipeline, Secuara audit, and automated Drive-to-Sheets portfolio syncing.</div>
+          </div>
+          <div class="timeline-row">
+            <div class="t-left"><strong>The Reform Circle (TRC)</strong><span>Creative Lead · 2025—Present</span></div>
+            <div class="t-right">Directed a 10-person creative team shipping campaign systems, style boards, Reform 23/03 editorial series, and global-context presentation decks.</div>
+          </div>
+          <div class="timeline-row">
+            <div class="t-left"><strong>Hult Prize LAUTECH</strong><span>Partnerships Lead · 2025—Present</span></div>
+            <div class="t-right">Managed a 7-person partnerships team and 15 fundraisers to scale the campus edition to 40 teams with proposals, outreach decks, and progress reports.</div>
+          </div>
+          <div class="timeline-row">
+            <div class="t-left"><strong>The Blood Drive Network</strong><span>Campus Hub Lead · 2025—Present</span></div>
+            <div class="t-right">Coordinated multi-stakeholder hospital logistics, formal MOUs, and official letterheads — achieving 74 participants and 35 pints collected.</div>
+          </div>
+          <div class="timeline-row">
+            <div class="t-left"><strong>Notion LAUTECH</strong><span>Campus Lead · 2025—Present</span></div>
+            <div class="t-right">Built living operational workspaces, project hubs, and repeatable systems for student organizations and creative teams.</div>
+          </div>
+          <div class="timeline-row">
+            <div class="t-left"><strong>LAUTECH (MBBS)</strong><span>400L Clinical Medical Student · 2023—Present</span></div>
+            <div class="t-right">Daily clinical exposure to high-friction, high-stakes workflows — grounding projects like RES Q CODE (3rd place, NeuroEmerge workshop) and health-systems design.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE FLAT FILES ARCHIVE (All 196 Assets) -->
+    <section id="archive" class="section section-surface" data-room="04 · FLAT FILES">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow-pill">Flat Files Archive</span>
+          <h2 class="section-heading">Complete <span class="tone-muted">Design Ledger</span></h2>
+          <p class="section-desc" id="archiveStats">Loading catalogued works…</p>
+        </div>
+
+        <div class="archive-controls">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search 196 works by title, entity, or file type…" aria-label="Search archive" />
+          <div class="control-pair">
             <select id="sourceFilter" class="select-input" aria-label="Filter by source">
               <option value="ALL">All Sources</option>
               <option value="Canva">Canva</option>
@@ -302,58 +333,65 @@
         </div>
 
         <div id="entityPills" class="pills" role="tablist" aria-label="Filter by entity"></div>
-        <div id="archiveGrid" class="flat-file-list"></div>
+        <div id="archiveGrid" class="flat-list"></div>
 
         <div class="load-more-wrap">
-          <button id="loadMoreBtn" class="btn-quiet" hidden>Open Next Drawer (+48 Works)</button>
+          <button id="loadMoreBtn" class="btn btn-ghost" hidden>Open Next Drawer (+48 Works)</button>
           <p id="showingCount" class="showing-count"></p>
         </div>
       </div>
     </section>
 
-    <!-- COLOPHON & EXIT -->
-    <section id="colophon" class="room room-colophon" data-label="COLOPHON">
-      <div class="gallery-frame colophon-grid">
-        <div>
-          <p class="wall-label">EXIT · WORK WITH FLOW</p>
-          <h2 class="colophon-title">Let's remove some friction.</h2>
-          <p class="colophon-copy">
-            Available for focused <strong>Brand Identity</strong> (Major) and <strong>Editorial &amp; Visual Communications</strong> (Minor) engagements, creative direction, and systems/partnerships roles.
-          </p>
-          <div class="foyer-actions">
-            <a href="https://www.linkedin.com/in/el-ameen-falana-638bb1222" target="_blank" rel="noopener" class="btn-gallery">LinkedIn ↗</a>
-            <a href="https://www.behance.net/el-ameenfalana" target="_blank" rel="noopener" class="btn-quiet">Behance ↗</a>
-            <a href="https://github.com/falanaelameen9-spec" target="_blank" rel="noopener" class="btn-quiet">GitHub ↗</a>
-          </div>
-        </div>
-        <div class="colophon-meta">
-          <div class="meta-row">
-            <span class="meta-key">CV Track 01</span>
-            <span>Brand, Design &amp; Marketing CV</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">CV Track 02</span>
-            <span>Systems, Operations &amp; Partnerships CV</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">Database</span>
-            <a href="https://docs.google.com/spreadsheets/d/1hJnbGIpe7cP_ER5SREsMU2W9BUxHx0-hoRCZlo-eJb0/edit" target="_blank" rel="noopener">Google Sheets Ledger ↗</a>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">Curator</span>
-            <span>El-Ameen Falana · MBBS 400L, LAUTECH</span>
-          </div>
+    <!-- CLOSING CTA BAND (Tariq dark invitation + Proxio minimalism) -->
+    <section id="contact" class="cta-band" data-room="05 · CONTACT">
+      <div class="container cta-inner">
+        <span class="eyebrow-pill eyebrow-light">Start a Conversation</span>
+        <h2 class="cta-title">I'll help <span class="tone-muted">your brand</span> find clarity.</h2>
+        <p class="cta-sub">Open for focused Brand Identity &amp; Editorial engagements, creative direction, and systems/partnerships roles.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a href="https://www.linkedin.com/in/el-ameen-falana-638bb1222" target="_blank" rel="noopener" class="btn btn-solid">Message on LinkedIn ↗</a>
+          <a href="https://www.behance.net/el-ameenfalana" target="_blank" rel="noopener" class="btn btn-ghost">Behance ↗</a>
+          <a href="https://github.com/falanaelameen9-spec" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
         </div>
       </div>
     </section>
+
+    <!-- INFINITE MARQUEE TICKER (Tariq signature) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Flow • El-Ameen Falana • Brand Identity • Editorial Systems • Visual Communications •&nbsp;</span>
+        <span>Flow • El-Ameen Falana • Brand Identity • Editorial Systems • Visual Communications •&nbsp;</span>
+      </div>
+    </div>
   </main>
 
-  <footer class="gallery-footer">
-    <div class="gallery-frame footer-inner">
-      <span>FLOW / EL-AMEEN FALANA</span>
-      <span>USE ← → KEYS TO WALK BETWEEN ROOMS</span>
-      <span>© 2026</span>
+  <!-- FOOTER WITH LIVE CLOCK & OVERSIZED WATERMARK -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="clock-block">
+        <div id="liveClock" class="live-clock">--:--</div>
+        <div id="liveDate" class="live-date">Lagos · WAT</div>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <span class="f-head">CV Tracks</span>
+          <span>Brand, Design &amp; Marketing CV</span>
+          <span>Systems, Operations &amp; Partnerships CV</span>
+        </div>
+        <div>
+          <span class="f-head">Elsewhere</span>
+          <a href="https://www.behance.net/el-ameenfalana" target="_blank" rel="noopener">Behance ↗</a>
+          <a href="https://www.linkedin.com/in/el-ameen-falana-638bb1222" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/falanaelameen9-spec" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div>
+          <span class="f-head">Navigation</span>
+          <a href="#top" class="back-top">Back to Top ↑</a>
+          <a href="#archive">Flat Files Archive</a>
+        </div>
+      </div>
     </div>
+    <div class="watermark" aria-hidden="true">FLOW</div>
   </footer>
 
   <script src="app.js"></script>
