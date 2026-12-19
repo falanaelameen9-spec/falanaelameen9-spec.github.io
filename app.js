@@ -485,11 +485,15 @@ if (modal) {
     modalEpisodesTrack.scrollBy({ left: 320, behavior: "smooth" });
   });
 
-  // Intercept clicks on the 6 flip cards to open the rich Netflix-style preview page
-  document.querySelectorAll("#exhibitionCarousel .flip-card").forEach((card, idx) => {
-    card.addEventListener("click", (e) => {
-      e.preventDefault();
-      openProjectModal(PROJECTS[idx]);
+  // Open the Netflix-style preview modal from any flip card OR its primary action link
+  document.querySelectorAll("#exhibitionCarousel .exhibit-row").forEach((row, idx) => {
+    const project = PROJECTS[idx];
+    if (!project) return;
+    row.querySelectorAll(".flip-card, .exhibit-link").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openProjectModal(project);
+      });
     });
   });
 }
