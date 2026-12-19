@@ -216,4 +216,66 @@ sourceFilter.addEventListener("change", () => { visibleLimit = PAGE_SIZE; render
 sortSelect.addEventListener("change", renderArchive);
 loadMoreBtn.addEventListener("click", () => { visibleLimit += 48; renderArchive(); });
 
+// Exhibition carousel (arrows, dots, counter, keyboard)
+const carousel = document.getElementById("exhibitionCarousel");
+const carouselPrev = document.getElementById("carouselPrev");
+const carouselNext = document.getElementById("carouselNext");
+const carouselCounter = document.getElementById("carouselCounter");
+const carouselDots = document.getElementById("carouselDots");
+
+if (carousel && carouselPrev && carouselNext && carouselCounter && carouselDots) {
+  const slides = Array.from(carousel.querySelectorAll(".exhibit-row"));
+  const total = slides.length;
+  let activeIndex = 0;
+
+  const dotButtons = slides.map((_, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "carousel-dot" + (idx === 0 ? " active" : "");
+    btn.setAttribute("aria-label", `Go to project ${idx + 1}`);
+    btn.addEventListener("click", () => goToSlide(idx));
+    carouselDots.appendChild(btn);
+    return btn;
+  });
+
+  function updateCarouselUI(idx) {
+    activeIndex = Math.max(0, Math.min(total - 1, idx));
+    carouselCounter.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    dotButtons.forEach((d, i) => d.classList.toggle("active", i === activeIndex));
+    carouselPrev.disabled = activeIndex === 0;
+    carouselNext.disabled = activeIndex === total - 1;
+  }
+
+  function goToSlide(idx) {
+    const clamped = Math.max(0, Math.min(total - 1, idx));
+    carousel.scrollTo({ left: slides[clamped].offsetLeft, behavior: "smooth" });
+    updateCarouselUI(clamped);
+  }
+
+  carouselPrev.addEventListener("click", () => goToSlide(activeIndex - 1));
+  carouselNext.addEventListener("click", () => goToSlide(activeIndex + 1));
+
+  carousel.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); goToSlide(activeIndex + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goToSlide(activeIndex - 1); }
+  });
+
+  let scrollTimer;
+  carousel.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const center = carousel.scrollLeft + carousel.clientWidth * 0.25;
+      let nearest = 0;
+      let minDist = Infinity;
+      slides.forEach((s, i) => {
+        const dist = Math.abs(s.offsetLeft - center);
+        if (dist < minDist) { minDist = dist; nearest = i; }
+      });
+      updateCarouselUI(nearest);
+    }, 60);
+  }, { passive: true });
+
+  updateCarouselUI(0);
+}
+
 init();

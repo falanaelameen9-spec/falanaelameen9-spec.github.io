@@ -413,11 +413,110 @@ body {
   font-size: 0.98rem;
 }
 
-/* Asymmetric Gallery Corridor (Tariq Selected Work style) */
-.exhibition-corridor {
+/* Interactive Exhibition Carousel */
+.carousel-toolbar {
   display: flex;
-  flex-direction: column;
-  gap: 5.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.carousel-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.carousel-counter {
+  font-family: "Open Sans", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  min-width: 58px;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.carousel-dot.active {
+  width: 26px;
+  background: var(--ink);
+}
+
+.carousel-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: var(--specular);
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.carousel-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+.exhibition-carousel {
+  display: flex;
+  gap: 2.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0.5rem 0 1.25rem;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.exhibition-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.exhibition-carousel .exhibit-row {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 0.92fr 1.35fr;
+  gap: 3.5rem;
+  align-items: center;
 }
 
 .exhibit-row {
@@ -427,8 +526,8 @@ body {
   align-items: center;
 }
 
-.exhibit-flip .exhibit-info { order: 2; }
-.exhibit-flip .flip-card { order: 1; }
+.exhibit-flip .exhibit-info { order: 1; }
+.exhibit-flip .flip-card { order: 2; }
 
 .exhibit-tags {
   display: flex;
@@ -934,6 +1033,7 @@ body {
 @media (max-width: 920px) {
   .nav-links { display: none; }
   .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .exhibition-carousel .exhibit-row,
   .exhibit-row,
   .process-split,
   .timeline-row { grid-template-columns: 1fr; }

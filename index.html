@@ -100,7 +100,18 @@
           <p class="section-desc">Each project occupies its own wall space — framed by discipline, year, outcome, and direct archival access.</p>
         </div>
 
-        <div class="exhibition-corridor">
+        <div class="carousel-toolbar" aria-label="Exhibition carousel controls">
+          <div class="carousel-meta">
+            <span id="carouselCounter" class="carousel-counter">01 / 06</span>
+            <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="Select project slide"></div>
+          </div>
+          <div class="carousel-btns">
+            <button id="carouselPrev" class="carousel-btn" type="button" aria-label="Previous project">←</button>
+            <button id="carouselNext" class="carousel-btn" type="button" aria-label="Next project">→</button>
+          </div>
+        </div>
+
+        <div id="exhibitionCarousel" class="exhibition-carousel" tabindex="0" aria-label="Curated exhibition slides">
           <!-- Work 01 -->
           <article class="exhibit-row">
             <div class="exhibit-info">
