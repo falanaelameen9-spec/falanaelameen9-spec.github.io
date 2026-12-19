@@ -1,4 +1,4 @@
-const PAGE_SIZE = 32;
+const PAGE_SIZE = 24;
 
 let allItems = [];
 let activeEntity = "ALL";
@@ -14,66 +14,55 @@ const showingCount = document.getElementById("showingCount");
 const archiveStats = document.getElementById("archiveStats");
 const heroCount = document.getElementById("heroCount");
 const themeToggle = document.getElementById("themeToggle");
-const roomPill = document.getElementById("roomPill");
-const progressBar = document.getElementById("progressBar");
-const cursorDot = document.getElementById("cursorDot");
 const liveClock = document.getElementById("liveClock");
-const liveDate = document.getElementById("liveDate");
+const cursorDot = document.getElementById("cursorDot");
 
-const rooms = Array.from(document.querySelectorAll("[data-room]"));
-
-// Theme persistence (obsidian default, crisp white toggle)
+// Theme persistence (crisp light paper default, warm charcoal dark mode)
 const savedTheme = localStorage.getItem("flow-theme");
 if (savedTheme === "light" || savedTheme === "dark") {
   document.documentElement.setAttribute("data-theme", savedTheme);
 }
-themeToggle.addEventListener("click", () => {
+themeToggle?.addEventListener("click", () => {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
   localStorage.setItem("flow-theme", next);
 });
 
-// Live Lagos / WAT clock in footer
+// Live Lagos clock in sidebar
 function updateClock() {
-  const now = new Date();
+  if (!liveClock) return;
   try {
-    liveClock.textContent = new Intl.DateTimeFormat("en-GB", {
+    const t = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Africa/Lagos",
-      hour: "2-digit",
+      hour: "numeric",
       minute: "2-digit",
       hour12: true,
-    }).format(now).toUpperCase();
-    liveDate.textContent = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Africa/Lagos",
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    }).format(now) + " · WAT";
+    }).format(new Date()).toLowerCase().replace(/\s+/g, "");
+    liveClock.textContent = `${t} in lagos`;
   } catch {
-    liveClock.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    liveClock.textContent = "lagos · wat";
   }
 }
 updateClock();
 setInterval(updateClock, 30000);
 
-// Scroll progress bar & current room pill
-function updateProgress() {
-  const scrollTop = window.scrollY;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
-  progressBar.style.width = `${pct}%`;
+// Scroll-spy for left sidebar nav
+const navLinks = Array.from(document.querySelectorAll(".rail-nav .nav-item"));
+const spySections = ["work", "contributions", "writing", "about", "contact"]
+  .map((id) => ({ id, el: document.getElementById(id) }))
+  .filter((x) => x.el);
 
-  let current = rooms[0];
-  for (const r of rooms) {
-    if (r.getBoundingClientRect().top <= window.innerHeight * 0.4) current = r;
+function updateSpy() {
+  let current = spySections[0]?.id;
+  for (const s of spySections) {
+    if (s.el.getBoundingClientRect().top <= window.innerHeight * 0.35) current = s.id;
   }
-  if (current) roomPill.textContent = current.dataset.room;
+  navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === current));
 }
-window.addEventListener("scroll", updateProgress, { passive: true });
-updateProgress();
+window.addEventListener("scroll", updateSpy, { passive: true });
+updateSpy();
 
-// Minimal custom cursor (desktop pointers only)
+// Minimal contextual cursor (desktop only)
 if (window.matchMedia("(pointer: fine)").matches && cursorDot) {
   window.addEventListener("mousemove", (e) => {
     cursorDot.style.opacity = "1";
@@ -83,7 +72,7 @@ if (window.matchMedia("(pointer: fine)").matches && cursorDot) {
   document.querySelectorAll("[data-cursor]").forEach((el) => {
     el.addEventListener("mouseenter", () => {
       cursorDot.classList.add("active");
-      cursorDot.textContent = el.dataset.cursor || "VIEW";
+      cursorDot.textContent = el.dataset.cursor;
     });
     el.addEventListener("mouseleave", () => {
       cursorDot.classList.remove("active");
@@ -92,193 +81,16 @@ if (window.matchMedia("(pointer: fine)").matches && cursorDot) {
   });
 }
 
-// Quick filters from showcase plinths
-document.querySelectorAll("[data-filter]").forEach((el) => {
-  el.addEventListener("click", () => {
-    searchInput.value = el.getAttribute("data-filter");
-    activeEntity = "ALL";
-    visibleLimit = PAGE_SIZE;
-    renderPills();
-    renderArchive();
-  });
+// Selected Work Horizontal Rail arrows
+const workRail = document.getElementById("workRail");
+document.getElementById("workPrev")?.addEventListener("click", () => {
+  workRail?.scrollBy({ left: -474, behavior: "smooth" });
+});
+document.getElementById("workNext")?.addEventListener("click", () => {
+  workRail?.scrollBy({ left: 474, behavior: "smooth" });
 });
 
-async function init() {
-  try {
-    const res = await fetch("data/portfolio.json");
-    allItems = await res.json();
-    const canvaCount = allItems.filter((i) => i.source === "Canva").length;
-    const localCount = allItems.length - canvaCount;
-    heroCount.textContent = allItems.length;
-    archiveStats.textContent = `${allItems.length} catalogued works · ${canvaCount} Canva · ${localCount} Local / Non-Canva`;
-    renderPills();
-    renderArchive();
-  } catch (err) {
-    archiveStats.textContent = "Could not load archive data.";
-    console.error(err);
-  }
-}
-
-function renderPills() {
-  const counts = {};
-  for (const item of allItems) counts[item.entity] = (counts[item.entity] || 0) + 1;
-  const entities = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-  const buttons = [
-    { key: "ALL", label: `All (${allItems.length})` },
-    ...entities.map((e) => ({ key: e, label: `${e} (${counts[e]})` })),
-  ];
-
-  entityPills.innerHTML = "";
-  for (const b of buttons) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "pill" + (activeEntity === b.key ? " active" : "");
-    btn.textContent = b.label;
-    btn.addEventListener("click", () => {
-      activeEntity = b.key;
-      visibleLimit = PAGE_SIZE;
-      renderPills();
-      renderArchive();
-    });
-    entityPills.appendChild(btn);
-  }
-}
-
-function getFiltered() {
-  const q = searchInput.value.trim().toLowerCase();
-  const src = sourceFilter.value;
-  const sort = sortSelect.value;
-
-  const filtered = allItems.filter((item) => {
-    if (activeEntity !== "ALL" && item.entity !== activeEntity) return false;
-    if (src !== "ALL" && item.source !== src) return false;
-    if (q) {
-      const hay = `${item.title} ${item.entity} ${item.source} ${item.fileType}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  filtered.sort((a, b) => {
-    if (sort === "title") return a.title.localeCompare(b.title);
-    const da = a.created || "0000-00-00";
-    const db = b.created || "0000-00-00";
-    return sort === "oldest" ? da.localeCompare(db) : db.localeCompare(da);
-  });
-
-  return filtered;
-}
-
-function renderArchive() {
-  const items = getFiltered();
-  const slice = items.slice(0, visibleLimit);
-
-  archiveGrid.innerHTML = "";
-  if (slice.length === 0) {
-    archiveGrid.innerHTML = `<p style="padding:1.5rem 0;color:var(--muted);font-family:'Open Sans',monospace;font-size:0.78rem;">No matching works found.</p>`;
-  } else {
-    slice.forEach((item, i) => {
-      const row = document.createElement("a");
-      row.className = "file-row";
-      row.href = item.link;
-      row.target = "_blank";
-      row.rel = "noopener";
-
-      const num = String(i + 1).padStart(3, "0");
-      const typeLabel = item.files > 1 ? `${item.files} · ${item.fileType}` : item.fileType || "FILE";
-      const dateLabel = item.created || "—";
-
-      row.innerHTML = `
-        <span class="file-num">NO. ${num}</span>
-        <span class="file-title">${escapeHtml(item.title)}</span>
-        <span class="file-entity">${escapeHtml(item.entity)}</span>
-        <span class="file-type">${escapeHtml(typeLabel)}</span>
-        <span class="file-date">${escapeHtml(dateLabel)}</span>
-      `;
-      archiveGrid.appendChild(row);
-    });
-  }
-
-  showingCount.textContent = `SHOWING ${slice.length} OF ${items.length} CATALOGUED WORKS`;
-  loadMoreBtn.hidden = slice.length >= items.length;
-}
-
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-searchInput.addEventListener("input", () => { visibleLimit = PAGE_SIZE; renderArchive(); });
-sourceFilter.addEventListener("change", () => { visibleLimit = PAGE_SIZE; renderArchive(); });
-sortSelect.addEventListener("change", renderArchive);
-loadMoreBtn.addEventListener("click", () => { visibleLimit += 48; renderArchive(); });
-
-// Exhibition carousel (arrows, dots, counter, keyboard)
-const carousel = document.getElementById("exhibitionCarousel");
-const carouselPrev = document.getElementById("carouselPrev");
-const carouselNext = document.getElementById("carouselNext");
-const carouselCounter = document.getElementById("carouselCounter");
-const carouselDots = document.getElementById("carouselDots");
-
-if (carousel && carouselPrev && carouselNext && carouselCounter && carouselDots) {
-  const slides = Array.from(carousel.querySelectorAll(".exhibit-row"));
-  const total = slides.length;
-  let activeIndex = 0;
-
-  const dotButtons = slides.map((_, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "carousel-dot" + (idx === 0 ? " active" : "");
-    btn.setAttribute("aria-label", `Go to project ${idx + 1}`);
-    btn.addEventListener("click", () => goToSlide(idx));
-    carouselDots.appendChild(btn);
-    return btn;
-  });
-
-  function updateCarouselUI(idx) {
-    activeIndex = Math.max(0, Math.min(total - 1, idx));
-    carouselCounter.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    dotButtons.forEach((d, i) => d.classList.toggle("active", i === activeIndex));
-    carouselPrev.disabled = activeIndex === 0;
-    carouselNext.disabled = activeIndex === total - 1;
-  }
-
-  function goToSlide(idx) {
-    const clamped = Math.max(0, Math.min(total - 1, idx));
-    carousel.scrollTo({ left: slides[clamped].offsetLeft, behavior: "smooth" });
-    updateCarouselUI(clamped);
-  }
-
-  carouselPrev.addEventListener("click", () => goToSlide(activeIndex - 1));
-  carouselNext.addEventListener("click", () => goToSlide(activeIndex + 1));
-
-  carousel.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); goToSlide(activeIndex + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); goToSlide(activeIndex - 1); }
-  });
-
-  let scrollTimer;
-  carousel.addEventListener("scroll", () => {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => {
-      const center = carousel.scrollLeft + carousel.clientWidth * 0.25;
-      let nearest = 0;
-      let minDist = Infinity;
-      slides.forEach((s, i) => {
-        const dist = Math.abs(s.offsetLeft - center);
-        if (dist < minDist) { minDist = dist; nearest = i; }
-      });
-      updateCarouselUI(nearest);
-    }, 60);
-  }, { passive: true });
-
-  updateCarouselUI(0);
-}
-
-// Netflix-Style Project Preview Modal
+// Netflix-Style Project Preview Modal Data
 const PROJECTS = [
   {
     key: "laumed",
@@ -426,8 +238,6 @@ function openProjectModal(project) {
 
   if (project.driveUrl && project.driveUrl !== "#archive") {
     modalPrimaryCta.href = project.driveUrl;
-    modalPrimaryCta.target = "_blank";
-    modalPrimaryCta.textContent = "Inspect Drive Room ↗";
     modalPrimaryCta.hidden = false;
   } else {
     modalPrimaryCta.hidden = true;
@@ -474,28 +284,119 @@ function closeProjectModal() {
   document.body.classList.remove("modal-open");
 }
 
-if (modal) {
-  modal.querySelectorAll("[data-close-modal]").forEach((el) => {
-    el.addEventListener("click", closeProjectModal);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) closeProjectModal();
-  });
-  episodesNext?.addEventListener("click", () => {
-    modalEpisodesTrack.scrollBy({ left: 320, behavior: "smooth" });
-  });
+modal?.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeProjectModal));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal && !modal.hidden) closeProjectModal();
+});
+episodesNext?.addEventListener("click", () => modalEpisodesTrack.scrollBy({ left: 310, behavior: "smooth" }));
 
-  // Open the Netflix-style preview modal from any flip card OR its primary action link
-  document.querySelectorAll("#exhibitionCarousel .exhibit-row").forEach((row, idx) => {
-    const project = PROJECTS[idx];
-    if (!project) return;
-    row.querySelectorAll(".flip-card, .exhibit-link").forEach((el) => {
-      el.addEventListener("click", (e) => {
-        e.preventDefault();
-        openProjectModal(project);
-      });
-    });
+document.querySelectorAll(".work-card[data-project]").forEach((card) => {
+  card.addEventListener("click", () => {
+    const idx = Number(card.dataset.project);
+    openProjectModal(PROJECTS[idx]);
   });
+});
+
+// Archive Ledger (196 catalogued works)
+async function init() {
+  try {
+    const res = await fetch("data/portfolio.json");
+    allItems = await res.json();
+    const canvaCount = allItems.filter((i) => i.source === "Canva").length;
+    const localCount = allItems.length - canvaCount;
+    if (heroCount) heroCount.textContent = allItems.length;
+    archiveStats.textContent = `${allItems.length} catalogued works · ${canvaCount} Canva · ${localCount} Local`;
+    renderPills();
+    renderArchive();
+  } catch (err) {
+    archiveStats.textContent = "Could not load archive data.";
+    console.error(err);
+  }
 }
+
+function renderPills() {
+  const counts = {};
+  for (const item of allItems) counts[item.entity] = (counts[item.entity] || 0) + 1;
+  const entities = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  const buttons = [
+    { key: "ALL", label: `All (${allItems.length})` },
+    ...entities.map((e) => ({ key: e, label: `${e} (${counts[e]})` })),
+  ];
+  entityPills.innerHTML = "";
+  for (const b of buttons) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pill" + (activeEntity === b.key ? " active" : "");
+    btn.textContent = b.label;
+    btn.addEventListener("click", () => {
+      activeEntity = b.key;
+      visibleLimit = PAGE_SIZE;
+      renderPills();
+      renderArchive();
+    });
+    entityPills.appendChild(btn);
+  }
+}
+
+function getFiltered() {
+  const q = searchInput.value.trim().toLowerCase();
+  const src = sourceFilter.value;
+  const sort = sortSelect.value;
+  const filtered = allItems.filter((item) => {
+    if (activeEntity !== "ALL" && item.entity !== activeEntity) return false;
+    if (src !== "ALL" && item.source !== src) return false;
+    if (q) {
+      const hay = `${item.title} ${item.entity} ${item.source} ${item.fileType}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  filtered.sort((a, b) => {
+    if (sort === "title") return a.title.localeCompare(b.title);
+    const da = a.created || "0000-00-00";
+    const db = b.created || "0000-00-00";
+    return sort === "oldest" ? da.localeCompare(db) : db.localeCompare(da);
+  });
+  return filtered;
+}
+
+function renderArchive() {
+  const items = getFiltered();
+  const slice = items.slice(0, visibleLimit);
+  archiveGrid.innerHTML = "";
+  if (slice.length === 0) {
+    archiveGrid.innerHTML = `<p style="padding:16px 0;color:var(--muted);font-size:13px;">No matching works found.</p>`;
+  } else {
+    slice.forEach((item, i) => {
+      const row = document.createElement("a");
+      row.className = "file-row";
+      row.href = item.link;
+      row.target = "_blank";
+      row.rel = "noopener";
+      row.innerHTML = `
+        <span class="file-num">${String(i + 1).padStart(3, "0")}</span>
+        <span class="file-title">${escapeHtml(item.title)}</span>
+        <span class="file-entity">${escapeHtml(item.entity)}</span>
+        <span class="file-date">${escapeHtml(item.created || "—")}</span>
+      `;
+      archiveGrid.appendChild(row);
+    });
+  }
+  showingCount.textContent = `Showing ${slice.length} of ${items.length}`;
+  loadMoreBtn.hidden = slice.length >= items.length;
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+searchInput?.addEventListener("input", () => { visibleLimit = PAGE_SIZE; renderArchive(); });
+sourceFilter?.addEventListener("change", () => { visibleLimit = PAGE_SIZE; renderArchive(); });
+sortSelect?.addEventListener("change", renderArchive);
+loadMoreBtn?.addEventListener("click", () => { visibleLimit += 48; renderArchive(); });
 
 init();
