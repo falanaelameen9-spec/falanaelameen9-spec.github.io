@@ -471,6 +471,54 @@
     <div class="watermark" aria-hidden="true">FLOW</div>
   </footer>
 
+  <!-- Netflix-Style Project Preview Modal -->
+  <div id="projectModal" class="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-shell">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Close project preview" data-close-modal>×</button>
+
+      <!-- Floating Pill Nav -->
+      <nav class="modal-pill-nav" aria-label="Project sections">
+        <a href="#modalHero">Overview</a>
+        <a href="#modalEpisodes">Deliverables</a>
+        <a href="#modalDetails">More Details</a>
+      </nav>
+
+      <!-- Full-Bleed Hero Banner -->
+      <div id="modalHero" class="modal-hero">
+        <img id="modalCover" class="modal-cover" src="" alt="" />
+        <div class="modal-scrim"></div>
+        <div class="modal-hero-content">
+          <div id="modalTags" class="modal-tags"></div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalSummary" class="modal-summary"></p>
+          <div class="modal-actions">
+            <a id="modalPrimaryCta" href="#" target="_blank" rel="noopener" class="btn btn-solid">Inspect Drive Room ↗</a>
+            <button id="modalArchiveBtn" type="button" class="btn btn-ghost">Filter in Flat Files ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deliverables / "Episodes" Carousel -->
+      <section id="modalEpisodes" class="modal-section">
+        <div class="modal-sec-head">
+          <h3>Deliverables</h3>
+          <span id="modalPhasePill" class="modal-phase-pill">Phase 1 · Full Suite</span>
+        </div>
+        <div class="episodes-wrap">
+          <div id="modalEpisodesTrack" class="episodes-track"></div>
+          <button id="episodesNext" class="episodes-next" type="button" aria-label="Scroll deliverables right">›</button>
+        </div>
+      </section>
+
+      <!-- More Details 3-Column Grid -->
+      <section id="modalDetails" class="modal-section modal-details-sec">
+        <h3>More Details</h3>
+        <div id="modalDetailsGrid" class="details-grid"></div>
+      </section>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
